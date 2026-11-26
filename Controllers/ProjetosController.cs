@@ -19,19 +19,19 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Projeto>>> GetAgendamentos()
         {
-            return await _context.Projetos.ToListAsync();
+            return await _context.Projeto.ToListAsync();
         }
         [HttpPost]
         public async Task<IActionResult> FazerAgendamento(Projeto projeto)
         {
-            _context.Projetos.Add(projeto);
+            _context.Projeto.Add(projeto);
             await _context.SaveChangesAsync();
             return Ok("Projeto cadastrado!");
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> AlterarProjeto(int id, Projeto projeto)
         {
-            var projetoAtual = await _context.Projetos.FindAsync(id);
+            var projetoAtual = await _context.Projeto.FindAsync(id);
             if (projetoAtual == null)
             {
                 return NotFound();
@@ -49,14 +49,14 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpDelete]
         public async Task<IActionResult> DeletarProjetos(int Id)
         {
-            var projeto = await _context.Projetos.FindAsync(Id);
+            var projeto = await _context.Projeto.FindAsync(Id);
             if (
                 projeto == null)
             {
                 return NotFound();
 
             }
-            _context.Projetos.Remove(projeto );
+            _context.Projeto.Remove(projeto );
             await _context.SaveChangesAsync();
             return NoContent();
 

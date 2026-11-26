@@ -20,19 +20,19 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Turma>>> GetTurmas()
         {
-            return await _context.Turmas.ToListAsync();
+            return await _context.Turma.ToListAsync();
         }
         [HttpPost]
         public async Task<IActionResult> CadastrarTurmas(Turma turma)
         {
-            _context.Turmas.Add(turma);
+            _context.Turma.Add(turma);
             await _context.SaveChangesAsync();
             return Ok("Cadastro de turma realizado!");
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> AlterarTurma(int id, Turma turma)
         {
-            var turmaAtual = await _context.Turmas.FindAsync(id);
+            var turmaAtual = await _context.Turma.FindAsync(id);
             if (turmaAtual == null)
             {
                 return NotFound();
@@ -48,14 +48,14 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpDelete]
         public async Task<IActionResult> DeletarTurmas(int Id)
         {
-            var turma = await _context.Turmas.FindAsync(Id);
+            var turma = await _context.Turma.FindAsync(Id);
             if (
                 turma == null)
             {
                 return NotFound();
 
             }
-            _context.Turmas.Remove(turma);
+            _context.Turma.Remove(turma);
             await _context.SaveChangesAsync();
             return NoContent();
 

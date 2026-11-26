@@ -9,8 +9,9 @@ namespace ProjetoFinalPortfolio.Api.Data
 
         }
 
-        public DbSet<Turma> Turmas { get; set; }
-        public DbSet<Aluno> Alunos { get; set; }
-        public DbSet<Projeto> Projetos { get; set; }
+        public DbSet<Turma> Turma { get; set; }
+        public DbSet<Aluno> Aluno { get; set; }
+        public DbSet<Projeto> Projeto { get; set; }
+        public DbSet<Usuario> Usuario { get; set; }
     }
 }

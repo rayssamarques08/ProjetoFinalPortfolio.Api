@@ -19,19 +19,19 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Aluno>>> GetAlunos()
         {
-            return await _context.Alunos.ToListAsync(); 
+            return await _context.Aluno.ToListAsync(); 
         }
         [HttpPost]
         public async Task<IActionResult> CadastrarAlunos(Aluno alunos)
         {
-            _context.Alunos.Add(alunos);
+            _context.Aluno.Add(alunos);
             await _context.SaveChangesAsync();
             return Ok("Cadastro de aluno realizado!");
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> AlterarAluno(int id, Aluno aluno)
         {
-            var alunoAtual = await _context.Alunos.FindAsync(id);
+            var alunoAtual = await _context.Aluno.FindAsync(id);
             if (alunoAtual == null)
             {
                 return NotFound();
@@ -51,14 +51,14 @@ namespace ProjetoFinalPortfolio.Api.Controllers
         [HttpDelete]
         public async Task<IActionResult> DeletarAlunos(int Id)
         {
-            var aluno = await _context.Alunos.FindAsync(Id);
+            var aluno = await _context.Aluno.FindAsync(Id);
             if (
                 aluno == null)
             {
                 return NotFound();
 
             }
-            _context.Alunos.Remove(aluno);
+            _context.Aluno.Remove(aluno);
             await _context.SaveChangesAsync();
             return NoContent();
 
