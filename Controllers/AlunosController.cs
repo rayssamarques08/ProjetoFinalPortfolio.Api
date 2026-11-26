@@ -38,7 +38,7 @@ namespace ProjetoFinalPortfolio.Api.Controllers
             }
             alunoAtual.Nome = aluno.Nome;
             alunoAtual.Turma = aluno.Turma;
-           
+
 
             await _context.SaveChangesAsync();
 
