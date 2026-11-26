@@ -38,11 +38,7 @@ namespace ProjetoFinalPortfolio.Api.Controllers
             }
             alunoAtual.Nome = aluno.Nome;
             alunoAtual.Turma = aluno.Turma;
-            alunoAtual.Sobre_Aluno = aluno.Sobre_Aluno;
-            alunoAtual.Atuacao = aluno.Atuacao;
-            alunoAtual.Tecnologias = aluno.Tecnologias;
-            alunoAtual.Habilidades = aluno.Habilidades;
-            alunoAtual.Ferramentas = aluno.Ferramentas;
+           
 
             await _context.SaveChangesAsync();
 
